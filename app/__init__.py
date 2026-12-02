@@ -9,11 +9,13 @@ def create_app():
     global db
 
     try:
-        client = MongoClient(app.config('MONGO_URI'))
+        client = MongoClient(app.config['MONGO_URI'])
         db = client.get_default_database()
     except Exception as e:
         print(f"Erro ao tentar fazer conexao com o banco de dados: {e}")
 
+    from .routes.filme_routes import filme_bp
     from .routes.auth_routes import auth_bp
     app.register_blueprint(auth_bp)
+    app.register_blueprint(filme_bp)
     return app
