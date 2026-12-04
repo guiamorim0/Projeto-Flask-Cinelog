@@ -16,6 +16,8 @@ def create_app():
 
     from .routes.filme_routes import filme_bp
     from .routes.auth_routes import auth_bp
+    from .routes.avaliacao_routes import avaliacao_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(filme_bp)
+    app.register_blueprint(avaliacao_bp)
     return app
